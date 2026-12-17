@@ -1,401 +1,295 @@
-# ⚡ ZERTAL TERMINAL
+import pypandoc, os
 
-### A Custom Terminal Environment for Termux
-
-```{=html}
-<p align="center">
-```
-`<img src="assets/skull.jpg" width="220" alt="ZERTAL Terminal Skull">`{=html}
-```{=html}
+readme = r'''<p align="center">
+  <img src="assets/skull.jpg" width="220" alt="ZERTAL TERMINAL">
 </p>
-```
-```{=html}
+
+<h1 align="center">⚡ ZERTAL TERMINAL</h1>
+
 <p align="center">
-```
-`<strong>`{=html}Version 2.0.1`</strong>`{=html}`<br>`{=html}
-`<strong>`{=html}Developed by AHURA`</strong>`{=html}`<br>`{=html}
-`<em>`{=html}You see the name, not the story.`</em>`{=html}
-```{=html}
+  <strong>Custom Terminal Environment for Termux</strong>
 </p>
-```
-```{=html}
+
 <p align="center">
-```
-`<img src="https://img.shields.io/badge/PROJECT-ZERTAL-ff3030?style=for-the-badge">`{=html}
-`<img src="https://img.shields.io/badge/VERSION-2.0.1-white?style=for-the-badge">`{=html}
-`<img src="https://img.shields.io/badge/PLATFORM-TERMUX-00a884?style=for-the-badge">`{=html}
-`<img src="https://img.shields.io/badge/SHELL-FISH-ffffff?style=for-the-badge">`{=html}
-```{=html}
+  <img src="https://img.shields.io/badge/version-2.0.1-ff3030?style=flat-square">
+  <img src="https://img.shields.io/badge/release-2026-777777?style=flat-square">
+  <img src="https://img.shields.io/badge/platform-Termux-00a884?style=flat-square&logo=termux">
+  <img src="https://img.shields.io/badge/shell-Fish-ffffff?style=flat-square&logo=fish&logoColor=black">
+  <img src="https://img.shields.io/badge/script-Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white">
+  <img src="https://img.shields.io/badge/host-GitHub-181717?style=flat-square&logo=github">
+  <img src="https://img.shields.io/badge/license-Not%20specified-lightgrey?style=flat-square">
 </p>
-```
 
-------------------------------------------------------------------------
+<p align="center">
+  <b>Developed by AHURA</b> · <i>You see the name, not the story.</i>
+</p>
 
-## ◈ OVERVIEW
+---
 
-**ZERTAL TERMINAL** is a customized terminal environment designed for
-**Termux on Android**.
+## ◈ ABOUT THE PROJECT
 
-It enhances the standard command-line experience with a distinctive
-startup interface, Fish shell integration, terminal animation, system
-information, and a personalized prompt.
+**ZERTAL TERMINAL** is a customized command-line environment built for **Termux on Android**.
 
-> A terminal is more than a place to execute commands. It is your own
-> working environment.
+It enhances the standard terminal experience with a personalized Fish shell, a custom startup interface, Matrix animation, terminal artwork, and device information.
 
-## ◈ PROJECT PHILOSOPHY
+ZERTAL is designed to give your terminal a distinct identity while keeping installation and everyday use straightforward.
 
-  Principle       Description
-  --------------- --------------------------------------------------------
-  Identity        A recognizable terminal interface.
-  Simplicity      Straightforward installation and configuration.
-  Performance     A lightweight environment for everyday terminal usage.
-  Customization   A personalized shell experience.
-
-ZERTAL enhances the Termux command-line environment; it does not replace
-Termux itself.
+> A terminal is more than a place to execute commands. It is your own working environment.
 
 ## ◈ FEATURES
 
--   **Custom prompt:** Displays the current directory and system time.
--   **Matrix startup animation:** Powered by `cmatrix`.
--   **Terminal artwork:** Displays the ZERTAL identity alongside a skull
-    image rendered by `chafa`.
--   **System information:** Shows available device, Android,
-    architecture, kernel, and shell details.
--   **Personalized username:** Requests a username on first launch and
-    stores it locally.
--   **Fish integration:** Uses Fish as the interactive shell.
--   **Automatic startup:** Can launch ZERTAL automatically in
-    interactive Termux sessions.
+| Feature | Description |
+|---|---|
+| Custom interface | Personalized ZERTAL startup screen and prompt. |
+| Matrix animation | Startup animation powered by `cmatrix`. |
+| Terminal artwork | Skull image rendered with `chafa`. |
+| System information | Displays available device and system details. |
+| Personal username | Saves the username locally after first launch. |
+| Fish shell | Uses Fish as the interactive shell. |
+| Auto startup | Launches ZERTAL when an interactive Termux session opens. |
 
-## ◈ PREVIEW
+---
 
-```{=html}
-<p align="center">
+# ◈ INSTALLATION
+
+Follow these steps in order. Run each command in Termux.
+
+### STEP 01 — Install Requirements
+
+```bash
+pkg update -y && pkg upgrade -y && pkg install -y git bash
 ```
-`<img src="assets/skull.jpg" width="300" alt="ZERTAL terminal artwork">`{=html}
-```{=html}
-</p>
-```
-## ◈ REQUIREMENTS
 
--   Android device with Termux installed.
--   Internet connection for downloading packages.
--   Git to clone the repository.
+### STEP 02 — Clone the Repository
 
-The installer installs these Termux packages:
-
--   `fish`
--   `cmatrix`
--   `chafa`
--   `coreutils`
-
-------------------------------------------------------------------------
-
-# ◈ INSTALLATION GUIDE
-
-Follow the steps in order.
-
-## STEP 01 --- Clone the Repository
-
-``` bash
+```bash
 git clone https://github.com/Ahora-ir/Zertal-Terminal2.git
 ```
 
-## STEP 02 --- Enter the Project Directory
+### STEP 03 — Enter the Project Directory
 
-``` bash
+```bash
 cd Zertal-Terminal2
 ```
 
-## STEP 03 --- Make the Installer Executable
+### STEP 04 — Remove Previous ZERTAL V1 Startup
 
-``` bash
-chmod +x Zertal.sh
-```
+If you have the previous ZERTAL TERMINAL version installed, remove its automatic startup entry:
 
-## STEP 04 --- Run the Installer
-
-``` bash
-bash Zertal.sh
-```
-
-The installer checks the project files, updates Termux package
-information, installs the required packages, and copies the Fish
-configuration and artwork into their destination directories.
-
-**Important:** The installer does not enable automatic startup. Continue
-with the activation steps below.
-
-------------------------------------------------------------------------
-
-# ◈ MIGRATION FROM ZERTAL V1
-
-If you previously installed ZERTAL V1, disable its automatic startup
-entry before enabling V2.
-
-## STEP 05 --- Disable Previous Version
-
-``` bash
+```bash
 sed -i '/^# ZERTAL_AUTO_START$/,/^[[:space:]]*fi[[:space:]]*$/d' ~/.bashrc
 ```
 
-This removes the previous V1 startup block from `~/.bashrc`. It does not
-uninstall the previous project or intentionally remove personal files.
+This disables the old V1 startup entry. It does not delete the previous project files.
 
-If V1 was never installed, you can skip this step.
+If you have never installed V1, skip this step.
 
-------------------------------------------------------------------------
+### STEP 05 — Save ZERTAL V2 Startup
 
-# ◈ ACTIVATION
+Register ZERTAL V2 to start automatically in interactive Termux sessions:
 
-## STEP 06 --- Enable ZERTAL V2
-
-``` bash
+```bash
 grep -q 'ZERTAL_TERMINAL2_AUTO_START' ~/.bashrc 2>/dev/null || printf '\n# ZERTAL_TERMINAL2_AUTO_START\nif [ -t 0 ] && [ -z "$ZERTAL_TERMINAL2_STARTED" ]; then\n  export ZERTAL_TERMINAL2_STARTED=1\n  exec "$PREFIX/bin/fish" --init-command "source '\''$HOME/.config/fish/Zertalv2.fish'\''"\nfi\n' >> ~/.bashrc
 ```
 
-This adds the ZERTAL V2 startup configuration to `.bashrc`. It is
-designed to avoid adding the same startup block more than once.
+### STEP 06 — Run the Installer
 
-## STEP 07 --- Restart Termux
+```bash
+bash Zertal.sh
+```
 
-Close the current Termux session and open a new one.
+After installation, close and reopen Termux. ZERTAL TERMINAL will start automatically.
 
-On the first launch, ZERTAL asks you to enter a username. The username
-is saved locally for subsequent sessions.
+---
 
-------------------------------------------------------------------------
+## ◈ PROJECT STRUCTURE
 
-# ◈ DIRECTORY STRUCTURE
-
-``` text
+```text
 Zertal-Terminal2/
-│
 ├── assets/
 │   └── skull.jpg
-│
 ├── Zertal.sh
 ├── Zertalv2.fish
 └── README.md
 ```
 
-  File                 Purpose
-  -------------------- -------------------------------
-  `Zertal.sh`          Installation script
-  `Zertalv2.fish`      Main Fish shell configuration
-  `assets/skull.jpg`   Startup terminal artwork
-  `README.md`          Project documentation
+| File | Purpose |
+|---|---|
+| `Zertal.sh` | Installs required packages and copies project files. |
+| `Zertalv2.fish` | Main Fish shell configuration. |
+| `assets/skull.jpg` | Startup artwork. |
+| `README.md` | Project documentation. |
 
-------------------------------------------------------------------------
+## ◈ CONFIGURATION
 
-# ◈ CONFIGURATION
-
-ZERTAL stores its installed configuration under the Termux home
-directory.
+Installed configuration files are stored under the Termux home directory.
 
 **Main Fish configuration**
 
-``` text
+```text
 ~/.config/fish/Zertalv2.fish
-```
-
-**Assets directory**
-
-``` text
-~/.config/fish/assets/
 ```
 
 **Startup artwork**
 
-``` text
+```text
 ~/.config/fish/assets/skull.jpg
 ```
 
 **Saved username**
 
-``` text
+```text
 ~/.config/fish/zertal_name
 ```
 
-### Customize the Fish configuration
+To edit the main configuration:
 
-``` bash
+```bash
 nano ~/.config/fish/Zertalv2.fish
 ```
 
-### Change the saved username
+To change the saved username:
 
-``` bash
+```bash
 nano ~/.config/fish/zertal_name
 ```
 
-Replace the existing value with your preferred username and save the
-file.
+---
 
-### Replace the skull artwork
+## ◈ NOTES
 
-Use a replacement image named exactly `skull.jpg` and place it in the
-repository's `assets/` directory before running the installer.
+> [!NOTE]
+> ZERTAL V2 installation and automatic startup registration are separate steps. Complete all six installation steps in order.
 
-------------------------------------------------------------------------
+> [!IMPORTANT]
+> If you are upgrading from ZERTAL V1, complete STEP 04 before enabling V2 to avoid having both startup entries.
 
-# ◈ TROUBLESHOOTING
+> [!WARNING]
+> The installer requires an internet connection to update Termux and install dependencies.
 
-### Fish does not start
+> [!CAUTION]
+> Keep the project filenames and paths unchanged. The installer expects `Zertalv2.fish` and `assets/skull.jpg` at the paths shown in the repository structure.
 
-Check whether Fish is installed:
+> [!TIP]
+> You can edit the Fish configuration at any time. Changes take effect in a new Fish session.
 
-``` bash
-command -v fish
-```
+---
 
-Install it if necessary:
+## ◈ TROUBLESHOOTING
 
-``` bash
+**Fish is missing**
+
+```bash
 pkg install fish -y
 ```
 
-### Matrix animation is missing
+**Matrix animation is missing**
 
-``` bash
+```bash
 pkg install cmatrix -y
 ```
 
-### Skull image does not appear
+**The skull image is not displayed**
 
-Check the installed image:
-
-``` bash
-ls ~/.config/fish/assets/skull.jpg
-```
-
-Check Chafa:
-
-``` bash
-chafa --version
-```
-
-Install it if necessary:
-
-``` bash
+```bash
 pkg install chafa -y
 ```
 
-If a shared-library error appears, update Termux packages:
+Check that the image was installed:
 
-``` bash
+```bash
+ls ~/.config/fish/assets/skull.jpg
+```
+
+**A shared-library error appears**
+
+```bash
 pkg update && pkg upgrade -y
 ```
 
-### ZERTAL does not start automatically
+**ZERTAL does not start automatically**
 
-Check the startup entry:
+Check that the startup entry exists:
 
-``` bash
+```bash
 grep -n 'ZERTAL_TERMINAL2_AUTO_START' ~/.bashrc
 ```
 
-Check the Fish configuration:
+Also check that the Fish configuration exists:
 
-``` bash
+```bash
 ls -l ~/.config/fish/Zertalv2.fish
 ```
 
-If needed, repeat STEP 06.
+---
 
-### Username is not saved
+## ◈ DISABLE AUTOMATIC STARTUP
 
-``` bash
-cat ~/.config/fish/zertal_name
-```
+To stop ZERTAL V2 from launching automatically without deleting its installed files:
 
-If the file does not exist, ZERTAL will ask for your username again.
-
-------------------------------------------------------------------------
-
-# ◈ DISABLE ZERTAL V2
-
-To disable automatic startup without removing the installed files:
-
-``` bash
+```bash
 sed -i '/^# ZERTAL_TERMINAL2_AUTO_START$/,/^fi$/d' ~/.bashrc
 ```
 
 Restart Termux to return to the default startup environment.
 
-------------------------------------------------------------------------
+---
 
-# ◈ UNINSTALLATION
+## ◈ PROJECT LANGUAGE COMPOSITION
 
-First disable automatic startup using the command above.
+The project consists of two shell scripts. The chart below is an illustrative breakdown by project source files, not a measured GitHub Linguist report.
 
-Then remove the installed ZERTAL V2 files:
-
-``` bash
-rm -f ~/.config/fish/Zertalv2.fish
-rm -f ~/.config/fish/zertal_name
-rm -f ~/.config/fish/assets/skull.jpg
-rmdir ~/.config/fish/assets 2>/dev/null
+```mermaid
+pie showData
+    title Project source files
+    "Bash — installer" : 50
+    "Fish — terminal configuration" : 50
 ```
 
-This does not uninstall Fish, Chafa, CMatrix, or other Termux packages.
-It also does not intentionally remove unrelated Fish configuration
-files.
+---
 
-------------------------------------------------------------------------
+## ◈ PROJECT INFORMATION
 
-# ◈ VERSION INFORMATION
+| Field | Details |
+|---|---|
+| Project | ZERTAL TERMINAL |
+| Version | 2.0.1 |
+| Release year | 2026 |
+| Platform | Termux / Android |
+| Interactive shell | Fish |
+| Installer | Bash |
+| Developer | AHURA |
+| Repository | [Ahora-ir/Zertal-Terminal2](https://github.com/Ahora-ir/Zertal-Terminal2) |
+| Previous version | [Zertal-Terminal](https://github.com/Ahora-ir/Zertal-Terminal) |
 
-  Property       Value
-  -------------- ----------------------
-  Project        ZERTAL TERMINAL
-  Version        V2.0.1
-  Developer      AHURA
-  Platform       Termux
-  Shell          Fish
-  Languages      Bash / Fish
-  Project type   Terminal Environment
-  Distribution   GitHub
+## ◈ DEVELOPER
 
-## ◈ PROJECT LINKS
-
--   **Current repository:** https://github.com/Ahora-ir/Zertal-Terminal2
--   **Previous version:** https://github.com/Ahora-ir/Zertal-Terminal
-
-------------------------------------------------------------------------
-
-# ◈ DEVELOPER
-
-```{=html}
 <p align="center">
-```
-`<strong>`{=html}AHURA`</strong>`{=html}`<br>`{=html}
-`<strong>`{=html}AHURA / ZERTAL`</strong>`{=html}`<br>`{=html}
-`<em>`{=html}Developer • Script
-Creator`</em>`{=html}`<br>`{=html}`<br>`{=html} `<strong>`{=html}You see
-the name, not the story.`</strong>`{=html}
-```{=html}
+  <strong>AHURA / ZERTAL</strong>
+  <br>
+  Developer · Script Creator
+  <br><br>
+  <em>You see the name, not the story.</em>
 </p>
-```
 
-------------------------------------------------------------------------
-
-## ◈ LICENSE
-
-No license has been specified yet. All rights remain with the project
-author unless a license is added to this repository.
-
-------------------------------------------------------------------------
-
-```{=html}
 <p align="center">
-```
-`<strong>`{=html}⚡ ZERTAL TERMINAL
-V2.0.1`</strong>`{=html}`<br>`{=html} `<sub>`{=html}Built with identity.
-Designed for the terminal.`</sub>`{=html}`<br>`{=html}`<br>`{=html}
-`<strong>`{=html}AHURA / ZERTAL`</strong>`{=html}
-```{=html}
+  <a href="https://github.com/Ahora-ir/Zertal-Terminal2">
+    <img src="https://img.shields.io/badge/Explore%20the%20Repository-GitHub-181717?style=for-the-badge&logo=github">
+  </a>
 </p>
-```
+
+---
+
+<p align="center">
+  <strong>⚡ ZERTAL TERMINAL V2.0.1</strong>
+  <br>
+  <sub>Built with identity. Designed for the terminal.</sub>
+  <br><br>
+  <strong>AHURA / ZERTAL</strong>
+</p>
+'''
+
+output_path = "/mnt/data/README.md"
+pypandoc.convert_text(readme, to="md", format="md", outputfile=output_path, extra_args=["--standalone"])
+print(f"Created: {output_path}")
+
