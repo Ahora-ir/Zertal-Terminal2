@@ -11,22 +11,24 @@ set -e
 
 VERSION="V2.0.1"
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 FISH_SOURCE="$PROJECT_DIR/Zertalv2.fish"
-ASSET_SOURCE="$PROJECT_DIR/assets"
+SKULL_SOURCE="$PROJECT_DIR/assets/skull.jpg"
 
 CONFIG_DIR="$HOME/.config/fish"
-ASSET_DEST="$CONFIG_DIR/assets"
+ASSET_DIR="$CONFIG_DIR/assets"
+
 FISH_DEST="$CONFIG_DIR/Zertalv2.fish"
-NAME_FILE="$CONFIG_DIR/zertal_name"
-BASHRC="$HOME/.bashrc"
+SKULL_DEST="$ASSET_DIR/skull.jpg"
 
-START_MARKER="# ZERTAL_TERMINAL2_AUTO_START"
-END_MARKER="# END_ZERTAL_TERMINAL2_AUTO_START"
-
-RED='\033[1;31m'
 WHITE='\033[1;37m'
+RED='\033[1;31m'
 GREEN='\033[1;32m'
 RESET='\033[0m'
+
+# ------------------------------------------------------------
+# Header
+# ------------------------------------------------------------
 
 clear
 
@@ -38,107 +40,72 @@ printf "============================================================\n"
 printf "${RESET}\n"
 
 # ------------------------------------------------------------
-# Check project files
+# Validate project files
 # ------------------------------------------------------------
+
+printf "${WHITE}[1/4] Checking project files...${RESET}\n"
 
 if [ ! -f "$FISH_SOURCE" ]; then
-    printf "${RED}[ERROR] Zertalv2.fish not found!${RESET}\n"
+    printf "${RED}[ERROR] Zertalv2.fish was not found.${RESET}\n"
     exit 1
 fi
 
-if [ ! -f "$ASSET_SOURCE/skull.jpg" ]; then
-    printf "${RED}[ERROR] assets/skull.jpg not found!${RESET}\n"
+if [ ! -f "$SKULL_SOURCE" ]; then
+    printf "${RED}[ERROR] assets/skull.jpg was not found.${RESET}\n"
     exit 1
 fi
 
 # ------------------------------------------------------------
-# Update Termux packages
+# Update Termux
 # ------------------------------------------------------------
 
-printf "${WHITE}[1/5] Updating package lists...${RESET}\n"
+printf "${WHITE}[2/4] Updating Termux packages...${RESET}\n"
 
-pkg update -y
+if ! pkg update -y; then
+    printf "${RED}[ERROR] Package update failed.${RESET}\n"
+    exit 1
+fi
 
 # ------------------------------------------------------------
-# Install required packages
+# Install dependencies
 # ------------------------------------------------------------
 
-printf "${WHITE}[2/5] Installing required packages...${RESET}\n"
+printf "${WHITE}[3/4] Installing required packages...${RESET}\n"
 
 if ! pkg install -y fish cmatrix chafa coreutils; then
-    printf "${RED}[ERROR] Package installation failed.${RESET}\n"
+    printf "${RED}[ERROR] Required packages could not be installed.${RESET}\n"
     exit 1
 fi
 
 # ------------------------------------------------------------
-# Prepare configuration directories
+# Install ZERTAL files
 # ------------------------------------------------------------
 
-printf "${WHITE}[3/5] Preparing configuration...${RESET}\n"
+printf "${WHITE}[4/4] Installing ZERTAL configuration...${RESET}\n"
 
-mkdir -p "$CONFIG_DIR"
-mkdir -p "$ASSET_DEST"
+mkdir -p "$ASSET_DIR"
 
 cp "$FISH_SOURCE" "$FISH_DEST"
-cp "$ASSET_SOURCE/skull.jpg" "$ASSET_DEST/skull.jpg"
+cp "$SKULL_SOURCE" "$SKULL_DEST"
 
 # ------------------------------------------------------------
-# Disable previous ZERTAL V1 auto-start block
-# Keep unrelated bashrc content untouched.
+# Installation complete
 # ------------------------------------------------------------
 
-printf "${WHITE}[4/5] Checking previous terminal configuration...${RESET}\n"
+printf "\n"
+printf "${GREEN}============================================================${RESET}\n"
+printf "${GREEN}       ZERTAL TERMINAL %s INSTALLED${RESET}\n" "$VERSION"
+printf "${GREEN}============================================================${RESET}\n"
 
-if [ -f "$BASHRC" ]; then
-    python - "$BASHRC" <<'PY'
-import re
-import sys
-from pathlib import Path
+printf "\n"
+printf "${WHITE}Fish configuration:${RESET}\n"
+printf "%s\n" "$FISH_DEST"
 
-path = Path(sys.argv[1])
-content = path.read_text()
+printf "\n"
+printf "${WHITE}Skull image:${RESET}\n"
+printf "%s\n" "$SKULL_DEST"
 
-# Remove the previous V1 auto-start block only.
-pattern = (
-    r'(?ms)^# ZERTAL_AUTO_START[ \t]*\n'
-    r'.*?^[ \t]*fi[ \t]*(?:\n|$)'
-)
-
-content = re.sub(pattern, '', content)
-
-# Remove an earlier V2 block if the installer is run again.
-pattern_v2 = (
-    r'(?ms)^# ZERTAL_TERMINAL2_AUTO_START[ \t]*\n'
-    r'.*?^# END_ZERTAL_TERMINAL2_AUTO_START[ \t]*(?:\n|$)'
-)
-
-content = re.sub(pattern_v2, '', content)
-
-path.write_text(content.rstrip() + "\n")
-PY
-fi
-
-# ------------------------------------------------------------
-# Register V2 auto-start
-# ------------------------------------------------------------
-
-cat >> "$BASHRC" <<'EOF'
-
-# ZERTAL_TERMINAL2_AUTO_START
-if [ -t 0 ] && [ -z "$ZERTAL_TERMINAL2_STARTED" ]; then
-    export ZERTAL_TERMINAL2_STARTED=1
-    exec "$PREFIX/bin/fish" --init-command "source '$HOME/.config/fish/Zertalv2.fish'"
-fi
-# END_ZERTAL_TERMINAL2_AUTO_START
-EOF
-
-# ------------------------------------------------------------
-# Finish
-# ------------------------------------------------------------
-
-printf "${WHITE}[5/5] Installation completed.${RESET}\n\n"
-
-printf "${GREEN}[SUCCESS] ZERTAL TERMINAL %s installed.${RESET}\n" "$VERSION"
-printf "${WHITE}Restart Termux to start your new terminal.${RESET}\n"
-
+printf "\n"
+printf "${WHITE}Installation completed successfully.${RESET}\n"
+printf "${WHITE}Follow the README instructions to enable ZERTAL.${RESET}\n"
 printf "\n"
